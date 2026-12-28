@@ -20,12 +20,12 @@ The production build is generated with `pnpm build` in `dist/`. The office web s
 
 ## Screen and code map
 
-- **Assets:** searchable inventory by unique name. The Superadmin can record included accessories from the shared checklist and update asset status.
+- **Assets:** searchable inventory showing availability and status; selecting a row opens the full details. The Superadmin can set the total, unit labels, and included accessories, and retire an asset. Damaged and lost units are settled in the details dialog.
 - **Accessories:** a dedicated sidebar submenu page for adding, renaming, and deleting shared accessory options.
 - **People:** reusable recipient contacts with required name and phone number.
-- **Checkouts:** search for an existing person or register a new recipient inside the creation dialog, then issue one asset per checkout. Issue another asset as a separate checkout, even for the same person. The Superadmin can edit an active checkout, confirm accessories on return, resolve missing accessories, and view activity history. Filters include item status and issue date range.
+- **Checkouts:** search for an existing person or register a new recipient inside the creation dialog, then issue one or more units of an asset, with optional unit labels, accessories per unit, and notes. Issue another asset as a separate checkout, even for the same person. The Superadmin can edit an active checkout, add or remove units, return units together or separately, confirm accessories on return, resolve missing accessories, and view activity history. Filters include item status and issue date range.
 
-`src/App.tsx` contains the screens and forms. `src/lib/api.ts` handles JSON requests, sign-in, token refresh, and session expiry; `src/lib/types.ts` describes the API data. `src/styles/theme.css` contains the palette, while `src/styles/app.css` defines the interface layout.
+`src/App.tsx` contains the screens and forms. `src/lib/api.ts` handles JSON requests, sign-in, token refresh, and session expiry; `src/lib/types.ts` describes the API data; `src/lib/units.ts` formats unit names and activity events. `src/styles/theme.css` contains the palette, while `src/styles/app.css` defines the interface layout.
 
 Tokens live in browser `localStorage`, so closing and reopening the browser does not sign the Superadmin out. The refresh token expires after 30 days without renewal; normal use rotates it and renews that window. Signing out removes the saved tokens. The frontend retries a protected request once after refreshing an expired access token. The API enforces permissions even if a user bypasses the interface. Recipients never sign in.
 
@@ -40,4 +40,4 @@ pnpm lint
 pnpm build
 ```
 
-The unit tests cover sign-in token storage and access-token refresh. The backend tests cover lending rules, including partial returns and double-loan prevention. The package registry was unavailable during the initial build, so the first frontend checks used the template's installed packages; rerun them after `pnpm install` in this project.
+The unit tests cover sign-in token storage, access-token refresh, and unit names. The backend tests cover lending rules, including quantities, unit labels, partial returns, and double-loan prevention. The package registry was unavailable during the initial build, so the first frontend checks used the template's installed packages; rerun them after `pnpm install` in this project.
