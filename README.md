@@ -23,11 +23,17 @@ The production build is generated with `pnpm build` in `dist/`. The office web s
 - **Assets:** searchable inventory showing availability and status; selecting a row opens the full details. The Superadmin can set the total, unit labels, and included accessories, and retire an asset. Damaged and lost units are settled in the details dialog.
 - **Accessories:** a dedicated sidebar submenu page for adding, renaming, and deleting shared accessory options.
 - **People:** reusable recipient contacts with required name and phone number.
-- **Checkouts:** search for an existing person or register a new recipient inside the creation dialog, then issue one or more units of an asset, with optional unit labels, accessories per unit, and notes. Issue another asset as a separate checkout, even for the same person. The Superadmin can edit an active checkout, add or remove units, return units together or separately, confirm accessories on return, resolve missing accessories, and view activity history. Filters include item status and issue date range.
+- **Checkouts:** search for an existing person or register a new recipient inside the creation dialog, then issue one or more units of an asset, with optional unit labels, accessories per unit, and notes. Issue another asset as a separate checkout, even for the same person. The Superadmin can edit an active checkout, add or remove units, return units together or separately, confirm accessories on return, resolve missing accessories, and view activity history. Filters include item status and issue date range; the list opens on all statuses for the current month.
+
+On screens up to 760px wide, the sidebar becomes a slide-out menu and each table row becomes a card. A new table cell needs a `data-label`, which is its heading on the card.
 
 `src/App.tsx` contains the screens and forms. `src/lib/api.ts` handles JSON requests, sign-in, token refresh, and session expiry; `src/lib/types.ts` describes the API data; `src/lib/units.ts` formats unit names and activity events. `src/styles/theme.css` contains the palette, while `src/styles/app.css` defines the interface layout.
 
 Tokens live in browser `localStorage`, so closing and reopening the browser does not sign the Superadmin out. The refresh token expires after 30 days without renewal; normal use rotates it and renews that window. Signing out removes the saved tokens. The frontend retries a protected request once after refreshing an expired access token. The API enforces permissions even if a user bypasses the interface. Recipients never sign in.
+
+## Deployment
+
+`.github/workflows/ci-cd.yml` runs the checks below on pull requests and pushes to `main`. When the repository variable `VPS_DEPLOY_ENABLED` is `true`, a push to `main` also replaces the live site with the new build. Deploy it together with a matching backend version. See `deploy/vps-setup.md` in the backend repository for the server setup.
 
 ## Checks
 
